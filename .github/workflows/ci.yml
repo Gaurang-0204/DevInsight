@@ -1,0 +1,43 @@
+# File: .github/workflows/ci.yml
+
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        dotnet-version: [ '6.0.x', '8.0.x', '9.0.x' ]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET ${{ matrix.dotnet-version }}
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ matrix.dotnet-version }}
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build (treat warnings as errors)
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test --configuration Release --no-build --verbosity normal
+
+      - name: Verify Core has zero NuGet dependencies
+        run: |
+          COUNT=$(dotnet list src/DevInsight.Core package 2>&1 | grep -c 'Top-level Package' || true)
+          if [ "$COUNT" -gt "0" ]; then
+            echo 'ERROR: DevInsight.Core has NuGet dependencies — Phase 0 violation'
+            exit 1
+          fi
