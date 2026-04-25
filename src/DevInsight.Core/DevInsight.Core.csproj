@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- Multi-target all supported LTS and STS versions -->
+		<TargetFrameworks>net8.0;net9.0</TargetFrameworks>
+		<LangVersion>11</LangVersion>
+
+		<!-- NuGet package metadata -->
+		<PackageId>DevInsight</PackageId>
+		<Version>0.1.0-alpha</Version>
+		<Authors>Your Name</Authors>
+		<Description>Developer tracing SDK for ASP.NET Core</Description>
+		<PackageTags>aspnetcore;tracing;observability;diagnostics</PackageTags>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<RepositoryUrl>https://github.com/yourorg/DevInsight</RepositoryUrl>
+
+		<!-- Code quality — industry standard for SDK libraries -->
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+		<AnalysisMode>All</AnalysisMode>
+		<EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+		<!-- Symbol package for debugging into DevInsight source -->
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+		<EmbedUntrackedSources>true</EmbedUntrackedSources>
+		<!-- Source link for GitHub debugging -->
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+
+    <!-- CRITICAL: Phase 0 must have zero OSS NuGet dependencies -->
+    <!-- Any package added here must be approved via the Resilience Strategy doc -->
+  </PropertyGroup>
+
+  <!-- Zero package dependencies in Phase 0 — intentional -->
+  <!-- OSS packages are added in Phase 1+ only -->
+
+</Project>
+
+	
